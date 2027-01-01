@@ -1,5 +1,7 @@
 # Handover: Recall Arcade
 
+**Consolidation in progress (1 Jan 2027): read `docs/CONSOLIDATION-PLAN.md` first. It overrides the plans below.** Then read this.
+
 Read this first in a new session. Then `CLAUDE.md` (it points at the house rules), `README.md` (what each game is), and `docs/roadmap.md` (plans and the review notes). The home page of the live site is the truth for what exists; the tables in the roadmap can lag behind.
 
 Live site: https://jcm-book-library.github.io/recall-arcade/ · Repo: github.com/jcm-book-library/recall-arcade
