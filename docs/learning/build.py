@@ -3,8 +3,12 @@ from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-S="/tmp/claude-0/-home-user-recall-arcade/152be2aa-1e3d-50c7-aa0a-85f3ca81180a/scratchpad/"
-G=S+"guide/"
+import os
+# Paths are relative to this file: pictures come from img/, the Word file is saved next to this script.
+HERE=os.path.dirname(os.path.abspath(__file__))
+G=os.path.join(HERE,"img")+os.sep          # diagrams (d*.png)
+SHOT=G+"shot-"                                # screenshots (shot-*.png)
+OUT=HERE+os.sep
 d=Document()
 st=d.styles["Normal"]; st.font.name="Arial"; st.font.size=Pt(11)
 for s in d.sections: s.left_margin=s.right_margin=Cm(2); s.top_margin=s.bottom_margin=Cm(1.8)
@@ -84,7 +88,7 @@ TIP("Symmetrical things (the Minotaur, bats, wasps) are written as the LEFT half
 
 # ---------------- Pong
 H("Part 2. Planet Pong: bat-and-ball")
-IMG(S+"hard-split.png",14,"Hard level: Ceres is in play (it smashes asteroids in one hit), and the asteroids have split in two.")
+IMG(SHOT+"hard-split.png",14,"Hard level: Ceres is in play (it smashes asteroids in one hit), and the asteroids have split in two.")
 H("The style",2)
 P("A bat-and-ball game: two paddles, one ball, first to a score wins. It's the very first video game style. You can learn it in five seconds, which is exactly why it's the first stop on the island.")
 H("The mechanics, and what they do",2)
@@ -106,7 +110,7 @@ B([("1958: Tennis for Two. ","A physicist, William Higinbotham, showed visitors 
 
 # ---------------- Labyrinth
 H("Part 3. The Labyrinth: a top-down maze adventure")
-IMG(S+"lab-1-garden-open.png",14,"The Garden Maze: every hedge, path and flower is one 16 × 16 tile.")
+IMG(SHOT+"lab-1-garden-open.png",14,"The Garden Maze: every hedge, path and flower is one 16 × 16 tile.")
 H("The style",2)
 P("Seen from above, like the early Zelda and Pokémon games: you walk a maze, collect things, open doors with keys, and avoid (or outwit) enemies. Where Pong is about reflexes, this style is about planning: which way round, when to dash, what to grab first.")
 H("The mechanics, and what they do",2)
@@ -123,7 +127,7 @@ T([["Mechanic","What it means","What it lets the game do","What it holds back"],
    ["Trapdoors and random landing","Step on one, fall to the start or a random safe spot.","Surprise and a little luck.","Randomness can feel unfair, so the landing spot is always reachable and never next to an enemy."],
    ["A thrown item (the ice)","A projectile moves tile by tile until it hits something; it freezes an enemy for 5 s.","A one-shot choice: use it now or save it.","Only one thing at a time to keep it simple."],
    ["Random flips","Each play mirrors the map left–right, top–bottom or both.","Four versions of every level for free, all the same length, so best times stay fair.","It's the same maze in a mirror. Truly new mazes need hand-made versions."]],[3,5,4.5,4.5])
-IMG(S+"lab-12-jet-flames.png",13,"The Lava Heart: a fire jet firing along a corridor. It glows and hisses first.")
+IMG(SHOT+"lab-12-jet-flames.png",13,"The Lava Heart: a fire jet firing along a corridor. It glows and hisses first.")
 H("The puzzle checker (flood fill)",2)
 IMG(G+"d08-floodfill.png",16)
 P("How do we know a level can be finished? The checker 'pours paint' from the start square: colour it, then every open square next to a coloured one, and keep going until nothing new gets coloured. It's exactly the paint bucket tool in Piskel. If the exit, every key and every gem got coloured, the level works. Our checker runs this on every level and all four flips, treating trapdoors as holes and doors as shut until their key is reached.")
@@ -136,7 +140,7 @@ B([("1980: Rogue and Pac-Man. ","Rogue drew dungeons from letters on a text scre
 
 # ---------------- Flyover
 H("Part 4. Flyover: side-scrolling flight")
-IMG(S+"fly4-9-bolt-down.png",14,"Leg 3: a thundercloud zapping downwards after flashing its warning light.")
+IMG(SHOT+"fly4-9-bolt-down.png",14,"Leg 3: a thundercloud zapping downwards after flashing its warning light.")
 H("The style",2)
 P("A side-on flight where the world scrolls past. One control (hold to climb, let go to sink), lots to read and react to. It sits between the 1980s arcade 'shoot-'em-ups' and the one-button phone games of the 2000s and 2010s. We added a quiz into the gates, and fuel as a life bar.")
 H("The mechanics, and what they do",2)
@@ -226,7 +230,7 @@ TIP("Want to try a change yourself? The safest first experiment is a data file: 
 
 # ---------------- The island
 H("Part 6. The island: everything joined up")
-IMG(S+"route-overview.png",15,"The whole island: a fenced loop past the six buildings, with gates and arcade stops.")
+IMG(SHOT+"route-overview.png",15,"The whole island: a fenced loop past the six buildings, with gates and arcade stops.")
 P("The island reuses The Labyrinth's engine (tiles, grid walking, camera, your hero) and adds a route: gates that open when a stop's challenges are done, skippable arcade stops that earn stamps, and free roam once you've been all the way round. It's the same idea as a board game's track, and as 1990s 'overworld maps' (Super Mario World, 1990) that link levels together.")
 
 # ---------------- later
@@ -260,4 +264,4 @@ T([["Word","Meaning"],
    ["Flood fill","'Pouring paint' from a square to find everything it connects to."],
    ["State","Which situation the game is in (ready, playing, paused, game over)."],
    ["Branch / pull request / merge","A safe copy to work on / a request to bring it into the live game / saying yes."]],[5,12])
-d.save(S+"How our pixel games work.docx"); print("saved")
+d.save(OUT+"How our pixel games work.docx"); print("saved")

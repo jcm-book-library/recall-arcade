@@ -6,6 +6,7 @@ every quiz and arcade page opens at phone and computer size, the live site match
 copies and drift, not rot. So this is consolidation, not a rebuild.
 
 ## The decisions
+- **Names are final:** Trivia Hall and BB's Arcade (confirmed 1 Jan 2027).
 - **Two projects, not one.** The quizzes and the games do different jobs and crowded each other.
   - **Trivia Hall** (the quizzes) stays in this repo (`recall-arcade`) at the same address, so saved scores, level
     ticks and old links carry on untouched. Only the name on the site changes. Its purpose is repeated quizzes
@@ -15,12 +16,16 @@ copies and drift, not rot. So this is consolidation, not a rebuild.
     arcade games, the Hero Workshop and the learning guide ("How our pixel games work"; keep it and build on it).
     Its purpose is a story of Bluebottle exploring gaming through time: games for long flights and five-minute waits,
     built on genres the owner has enjoyed, always as our own games (own names, art, levels and music).
+- **BB's Arcade answers (from the owner's doc, 1 Jan 2027):** the repo is `bbs-arcade`; the story gets a different
+  map instead of the island as the hub; Flyover stays but is reworked (its era is probably late-2010s phone games,
+  and it no longer needs to serve the quizzes); BB's companion is worked out with the story.
 - **Who it's for:** the owner only. **Split of effort:** about 20% story and arcade, 80% learning.
 - **No "one rule for everything".** Easy / Medium / Hard, "learn it first" and similar features go where a quiz
   needs them, judged quiz by quiz. The old "six quizzes per subject" rule is dropped.
 - **Park, don't delete.** A parked quiz leaves the home page; its link and saved scores keep working.
 - **No code shared between the two projects.** Each gets its own copy of the few small common parts.
-- **Google Sheets stay the master copy** for Sport, Entertainment, Born When, Leaders and Big Moments.
+- **Google Sheets stay the master copy** for Sport, Entertainment, Born When, Leaders and Big Moments, until
+  Supabase replaces them later.
   Supabase is not used by either project today (see "Later").
 
 ## Must not break
@@ -36,7 +41,7 @@ copies and drift, not rot. So this is consolidation, not a rebuild.
 - **Keep (the core):** Countries, Capitals, Flags, City Shapes, Seas Lakes & Rivers, Mountains; Periodic Table,
   Earth & Sky (the night sky), Human Body; Airport Codes, Airline Codes, NATO Alphabet, Landmarks & Wonders,
   Tail Fins; Leaders & Changemakers; all six Sport lists; Oscars, Box Office, Aussie Awards; the Music
-  note-reading quizzes (Keyboard, Treble, Bass, Rhythm, Keys & Symbols).
+  note-reading quizzes (Keyboard, Treble, Bass, Rhythm, Keys & Symbols) and Ear Training.
 - **Keep, but needs a deep dive first:**
   - **History** (Big Moments, Who Lived When?, Eras & Dynasties, Born When?). The owner wants to keep it but it
     doesn't work for casual memorising yet. Find a more casual way in.
@@ -45,8 +50,7 @@ copies and drift, not rot. So this is consolidation, not a rebuild.
 - **Drop, moving the good parts:** Infinity & Beyond. Its structure is liked, but it doesn't fit the quizzes' purpose.
   Useful parts move into the night sky quiz. Park it (link and scores kept).
 - **Park:** Classifying Life, Baby Animals & Group Names, Pet Breeds, Dinosaurs, Inner Space, The Scale of
-  Things, Currencies, Famous For, Three Clues, Who Played Who, When Did It Come Out?, Ear Training, Animals.
-  (Ear Training and Animals weren't named by the owner either way: confirm before parking.)
+  Things, Currencies, Famous For, Three Clues, Who Played Who, When Did It Come Out?, Animals.
 - **Already hidden, kept for links and scores:** Empires, Units & Forces, Cells & Life, Neighbours.
 
 ## The quiz-by-quiz review (after the split)
@@ -63,6 +67,9 @@ The answers are written into that quiz's notes, then the change is built.
    playground from `claude/pensive-brahmagupta-fh4scv`. Fold the two draft handovers (PRs #52 and #53) into the
    new handover in step 6, then close them. Tag the repo `before-split`.
    *Owner:* merge the pull request(s).
+   *Done in the step 1 pull request:* the playground and its three new diagrams, the `before-split` tag, and the
+   owner's answers (Ear Training kept, Animals parked, the name final, Supabase later for both uses). PRs #52
+   and #53 stay open until step 6.
 2. **Safety.**
    - Keep best scores and level ticks forever. Today only the last 200 rounds are kept, so older bests silently
      drop off (`engine/storage.ts`).
@@ -102,7 +109,7 @@ with the network off, and confirm saved scores survive using a copy of real prog
   the damaged beach sign.
 - Trivia Hall: "Save photos for offline", "learn it first" cards where a quiz needs them, more items for thin
   quizzes (Treble and Bass Clef, Landmarks, NATO).
-- **Supabase** (the owner has it active): possible later uses are syncing progress between devices, and holding
-  quiz content in place of the Sheets. Any use must keep offline play working: the site keeps a local copy and syncs
-  when online. It must never put a secret key in the site.
+- **Supabase** (the owner has it active; decided 1 Jan 2027: later, not now): use it for **both** syncing progress
+  between devices and holding quiz content in place of the Google Sheets. Any use must keep offline play working:
+  the site keeps a local copy and syncs when online. It must never put a secret key in the site.
 - Delete the 23 remote branches already fully merged into `main`.
